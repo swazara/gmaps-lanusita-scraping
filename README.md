@@ -1,11 +1,32 @@
-# Lanusita District Dynamics Analysis
+# Lanusita District: Local Business Analysis
 
-This repository contains the code and data used for analyzing the dynamics of the Lanusita district. The project explores various aspects of the district's commercial activity, providing insights into business population and distribution.
+What commercial activity information can we obtain from public map data?
+This proof of concept explores which businesses exist in a small district
+of Lanús (Buenos Aires, Argentina), where they are and when they are busiest.
 
-## View the Jupyter Notebook
-To view the interactive Jupyter Notebook that details each step of the data extraction and analysis process, click [here](https://nbviewer.org/github/swazara/gmaps-lanusita-scraping/blob/main/Lanusita%20Dystrict%20Project.ipynb). The notebook provides a comprehensive walkthrough of how the data was scraped, cleaned, and prepared for analysis
+![Popular Times Dashboard](data/Locations_Pop_Times.jpeg)
 
-## Power BI visualization
-The **lanusita.pbix** file contains the final visualizations of the project. Explore this file to see various analyses, including store types, peak hours, and geographic distribution within the Lanusita district. The visualizations are interactive, allowing you to apply different filters and gain deeper insights into the data.
+![Store Types Distribution Dashboard](data/Locations_By_Type.png)
 
-Thanks for checking out this project! Feel free to explore the repository and provide feedback.
+## How it works
+
+1. **Extract:** query the Google Places API over a grid of points, to get
+   around the result limit of a single search.
+2. **Enrich:** scrape "Popular Times" data for the places that show it.
+3. **Clean:** structure business types, opening hours and locations with Python.
+4. **Visualize:** explore the results in an interactive Power BI report.
+   
+   
+
+## Explore
+
+- [Notebook](https://nbviewer.org/github/swazara/gmaps-lanusita-scraping/blob/main/Lanusita%20Dystrict%20Project.ipynb): extraction and cleaning, step by step.
+- `lanusita.pbix`: store types, peak hours and geographic distribution.
+
+## Scope and limitations
+
+- The study area is very small, so the results illustrate the method rather
+  than support business decisions.
+- "Popular Times" is only available for some places.
+- Scraping Google Maps is against its Terms of Service and is fragile to page
+  changes. A production version would need a licensed or open data source.
